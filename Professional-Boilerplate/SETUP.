@@ -1,0 +1,143 @@
+# Project Setup: auth-frontend + Professional-Boilerplate
+
+Angular frontend (port 4200) + Express/TypeORM/MySQL backend (port 3000).
+
+Note: the package list below is inferred from the code I was shown, not from
+your package.json. The package.json files are the source of truth, and
+`npm install` in each folder installs everything they list.
+
+## 1. Software to install on the computer
+
+| What | Why | Notes |
+|---|---|---|
+| Node.js (LTS, 20.19+ or 22.x) | Runs both projects, includes npm | https://nodejs.org. Check with `node -v` |
+| Angular CLI | `ng serve` for the frontend | `npm install -g @angular/cli` |
+| MySQL server | Database `boilerplate_db` | You use XAMPP's MySQL on port 3306 (user `root`, empty password) |
+| XAMPP (optional) | Easiest way to run MySQL and phpMyAdmin | Start the MySQL module in the XAMPP control panel |
+| MySQL Workbench or phpMyAdmin (optional) | Look at and edit the data | phpMyAdmin comes with XAMPP |
+| Git | Version control | Only if you push to GitHub |
+| VS Code (optional) | Editor | Angular Language Service extension is recommended |
+
+## 2. Frontend (auth-frontend folder)
+
+```
+cd auth-frontend
+npm install
+```
+
+Packages this installs (all listed in package.json): @angular/core, common,
+router, forms, platform-browser, compiler, @angular/cli, @angular/build,
+@angular/compiler-cli, rxjs, zone.js, typescript.
+
+Run it:
+
+```
+ng serve
+```
+
+Opens at http://localhost:4200
+
+## 3. Backend (auth-frontend/Professional-Boilerplate folder)
+
+```
+cd Professional-Boilerplate
+npm install
+```
+
+Runtime packages the code uses (should already be in package.json):
+
+- express
+- typeorm
+- mysql2
+- reflect-metadata
+- nodemailer
+- jsonwebtoken
+- bcrypt
+- joi
+- uuid
+- dotenv
+- the logger library your logger.ts uses (check its first lines)
+- cors / helmet, if security.ts uses them
+
+Dev packages: typescript, ts-node or tsx (whichever `npm run dev` uses),
+and the @types packages (@types/node, @types/express, @types/jsonwebtoken,
+@types/bcrypt, @types/nodemailer, @types/uuid, @types/cors).
+
+If any of these is missing from package.json, install it with
+`npm install <name>` (add `-D` for @types packages and dev tools).
+
+bcrypt note: it normally installs a prebuilt binary on Windows. If the
+install fails with a node-gyp error, either install "Desktop development with
+C++" from the Visual Studio Build Tools or switch to `bcryptjs` (change the
+import in authService.ts and verificationService.ts).
+
+## 4. Database
+
+1. Start MySQL (XAMPP control panel -> MySQL -> Start).
+2. Create the database (phpMyAdmin or Workbench):
+
+```sql
+CREATE DATABASE IF NOT EXISTS boilerplate_db;
+```
+
+3. Create the tables:
+
+```
+cd Professional-Boilerplate
+npm run migration:run
+```
+
+It should finish without "ROLLBACK" or "Error during migration run".
+
+## 5. Environment file
+
+In Professional-Boilerplate, copy `.env.example` to `.env` and fill it in:
+
+```
+NODE_ENV=development
+PORT=3000
+
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=root
+DB_PASSWORD=
+DB_DATABASE=boilerplate_db
+
+FRONTEND_URL=http://localhost:4200
+
+JWT_SECRET=<a long random string>
+JWT_EXPIRES_IN=24h
+
+SMTP_HOST=smtp.ethereal.email
+SMTP_PORT=587
+SMTP_USER=<from https://ethereal.email/create>
+SMTP_PASS=<from https://ethereal.email/create>
+EMAIL_FROM=noreply@yourapp.com
+```
+
+Email: Ethereal is a fake inbox for testing. No real email is delivered.
+After registering, open the "Ethereal preview URL" printed in the backend
+terminal to see the verification email. To send real email, use a real SMTP
+provider (for Gmail: smtp.gmail.com and an App Password).
+
+Never commit .env.
+
+## 6. Run everything (3 things running)
+
+1. MySQL running (XAMPP)
+2. Backend: `cd Professional-Boilerplate` then `npm run dev` (port 3000)
+3. Frontend: `cd auth-frontend` then `ng serve` (port 4200)
+
+Then open http://localhost:4200, register, open the Ethereal link from the
+backend terminal to verify the email, and sign in.
+
+## 7. Quick troubleshooting
+
+- "Cannot find module": run `npm install` in that folder.
+- Backend can't connect to the database: MySQL isn't started, or the DB_*
+  values in .env are wrong.
+- Registration fails with "Database operation failed": migrations weren't
+  run, or the table doesn't match the entity.
+- "Please verify your email": open the Ethereal preview link from the
+  backend terminal.
+- Port already in use: close the old terminal still running the server.
