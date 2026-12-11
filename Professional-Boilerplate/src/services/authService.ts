@@ -16,6 +16,7 @@ interface LoginInput {
 interface TokenPayload {
   userId: number;
   email: string;
+  role: string;
 }
 
 interface AuthResponse {
@@ -24,6 +25,7 @@ interface AuthResponse {
     id: number;
     email: string;
     name: string;
+    role: string;
   };
 }
 
@@ -75,9 +77,10 @@ export class AuthService {
 
     // 5. Generate JWT token
     const tokenPayload: TokenPayload = {
-      userId: user.id,
-      email: user.email,
-    };
+  userId: user.id,
+  email: user.email,
+  role: user.role,
+};
 
     const token = jwt.sign(tokenPayload, config.jwt.secret, {
       expiresIn: config.jwt.expiresIn,
@@ -86,12 +89,13 @@ export class AuthService {
     logger.info('User logged in successfully', { userId: user.id, email });
 
     // 6. Return token and user data (without password)
-    return {
+   return {
       token,
       user: {
         id: user.id,
         email: user.email,
         name: user.name,
+        role: user.role,
       },
     };
   }

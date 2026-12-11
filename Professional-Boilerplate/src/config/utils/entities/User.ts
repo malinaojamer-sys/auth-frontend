@@ -27,6 +27,10 @@ export class User {
 
    @Column({ length: 255, select: false })
    password!: string;
+   
+   @Column({ length: 20, default: 'user' })
+role!: string;
+
 
 
    @Column({ default: true })

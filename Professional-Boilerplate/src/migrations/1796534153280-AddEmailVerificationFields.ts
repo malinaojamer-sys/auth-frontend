@@ -4,7 +4,7 @@ export class AddEmailVerificationFields1796534153280 implements MigrationInterfa
     name = 'AddEmailVerificationFields1796534153280'
 
     public async up(queryRunner: QueryRunner): Promise<void> {
-       
+               await queryRunner.query(`ALTER TABLE \`users\` ADD \`isVerified\` tinyint NOT NULL DEFAULT 0`);
         await queryRunner.query(`ALTER TABLE \`users\` ADD \`verificationToken\` varchar(255) NULL`);
         await queryRunner.query(`ALTER TABLE \`users\` ADD UNIQUE INDEX \`IDX_945333aaddfc5b9021b2ee94d5\` (\`verificationToken\`)`);
         await queryRunner.query(`ALTER TABLE \`users\` ADD \`verificationTokenExpiry\` datetime NULL`);
@@ -21,8 +21,7 @@ export class AddEmailVerificationFields1796534153280 implements MigrationInterfa
         await queryRunner.query(`ALTER TABLE \`users\` DROP COLUMN \`resetPasswordToken\``);
         await queryRunner.query(`ALTER TABLE \`users\` DROP COLUMN \`verificationTokenExpiry\``);
         await queryRunner.query(`ALTER TABLE \`users\` DROP INDEX \`IDX_945333aaddfc5b9021b2ee94d5\``);
-        await queryRunner.query(`ALTER TABLE \`users\` DROP COLUMN \`verificationToken\``);
-       
+                await queryRunner.query(`ALTER TABLE \`users\` DROP COLUMN \`isVerified\``);
     }
 
 }

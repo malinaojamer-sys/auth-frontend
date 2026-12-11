@@ -6,11 +6,12 @@ import { environment } from '../../../environments/environment';
 
 
 export interface User {
-   id: number;
-   name: string;
-   email: string;
-   isActive: boolean;
-   createdAt: string;
+  id: number;
+  name: string;
+  email: string;
+  role?: string;
+  isActive: boolean;
+  createdAt: string;
 }
 
 

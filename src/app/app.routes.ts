@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
-
+import {RouterLink} from '@angular/router';
 
 export const routes: Routes = [
    {
@@ -47,6 +47,14 @@ export const routes: Routes = [
            import('./features/dashboard/dashboard.component')
            .then(m => m.DashboardComponent)
    },
+   {
+    path: 'admin',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/admin/admin-tasks.component').then(
+        (m) => m.AdminTasksComponent
+      ),
+  },
    {
        path: '',
        redirectTo: '/dashboard',

@@ -27,7 +27,7 @@ export const errorHandler = (
     else if (err.name === 'QueryFailedError') {
         statusCode = 400;
         errorCode = 'DATABASE_ERROR';
-        message = 'Database operation failed';
+        message = err.message;
         logger.error('Database error:', err);
     }
     else if (err instanceof SyntaxError && 'body' in err) {

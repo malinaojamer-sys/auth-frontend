@@ -1,5 +1,7 @@
 import 'reflect-metadata';
 import express from 'express';
+import { adminRoutes } from './routes/adminRoutes';
+import taskRoutes from './routes/taskRoutes';
 import { config } from './config/env';
 import { AppDataSource } from './config/data-source';
 import { logger } from './config/utils/logger';
@@ -20,6 +22,7 @@ import { authRoutes } from './routes/authRoutes';  // ← Add this
 const app = express();
 
 
+
 app.set('trust proxy', 1);
 app.use(helmetMiddleware);
 app.use(corsMiddleware);
@@ -31,13 +34,15 @@ app.use(requestLoggingMiddleware);
 
 // Register routes
 app.use('/health', healthRoutes);
-app.use('/api/auth', authRoutes);  // ← Add this
+app.use('/api/auth', authRoutes);  
 app.use('/api/users', userRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api', taskRoutes);
 
 
 app.use(notFoundHandler);
 app.use(errorHandler);
-app.use(errorHandler);
+
 
 const startServer = async () => {
     try {
