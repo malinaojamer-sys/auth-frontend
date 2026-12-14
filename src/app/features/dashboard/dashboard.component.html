@@ -1,37 +1,60 @@
 <div class="dashboard">
-   <header class="dashboard-header">
-    <a routerLink="/admin/tasks">Admin panel</a>
-       <h1>Dashboard</h1>
-      
-       @if (currentUser(); as user) {
-           <div class="user-info">
-               <span>Welcome, {{ user.name }}!</span>
-               <button (click)="logout()" class="btn btn-secondary">
-                   Logout
-               </button>
-           </div>
-       }
-   </header>
+    <header class="dashboard-header">
+        <nav class="dashboard-nav">
+            <a routerLink="/admin/tasks" class="nav-link">Admin panel</a>
+            <a routerLink="/my-tasks" class="nav-link">My Tasks</a>
+        </nav>
 
+        <h1 class="dashboard-title">Dashboard</h1>
 
-   <main class="dashboard-content">
-       <div class="welcome-card">
-           <h2>Welcome to Your Dashboard</h2>
-           @if (currentUser(); as user) {
-               <p>You are logged in as <strong>{{ user.email }}</strong></p>
-               <p>Account created: {{ user.createdAt | date:'medium' }}</p>
-           }
-       </div>
+        @if (currentUser(); as user) {
+            <div class="user-info">
+               <span class="welcome-text">Welcome, {{ user.name }}!</span>
+                <button (click)="logout()" class="btn btn-secondary">
+                    Logout
+                </button>
+            </div>
+        }
+    </header>
 
+    <main class="dashboard-content">
+        <div class="welcome-card">
+            <h2>Welcome to Your Dashboard</h2>
+            @if (currentUser(); as user) {
+                <p>You are logged in as <strong>{{ user.email }}</strong></p>
+                <p>Account created: {{ user.createdAt | date }}</p>
+            }
+        </div>
 
-       <div class="info-card">
-           <h3>Your Authentication Status</h3>
-           <ul>
-               <li>✓ JWT Token stored securely</li>
-               <li>✓ Email verified</li>
-               <li>✓ Protected routes working</li>
-               <li>✓ Automatic token attachment</li>
-           </ul>
-       </div>
-   </main>
+        <div class="info-card">
+            <h3>Your Authentication Status</h3>
+            <ul>
+                <li>✓ JWT Token stored securely</li>
+                <li>✓ Email verified</li>
+                <li>✓ Protected routes working</li>
+                <li>✓ Automatic token attachment</li>
+            </ul>
+        </div>
+
+        <div class="create-task">
+            <h3>Create a Task</h3>
+
+            <label for="title">Title</label>
+            <input id="title" type="text" [(ngModel)]="newTask.title" placeholder="What needs to be done?" />
+
+            <label for="description">Description</label>
+            <textarea id="description" rows="3" [(ngModel)]="newTask.description" placeholder="Optional details"></textarea>
+
+            <button type="button" (click)="createTask()" [disabled]="saving">
+                {{ saving ? 'Saving...' : 'Add Task' }}
+            </button>
+
+            @if (successMessage) {
+                <p class="success">{{ successMessage }}</p>
+            }
+            @if (errorMessage) {
+                <p class="error">{{ errorMessage }}</p>
+            }
+        </div>
+    </main>
 </div>

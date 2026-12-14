@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { UserController } from '../controllers/userController';
 import { validate } from '../config/utils/middleware/validate';
 import {
-  createUserSchema,
+  createUserSchema, 
   updateUserSchema,
   idParamSchema,
   paginationQuerySchema,
