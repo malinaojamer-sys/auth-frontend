@@ -91,7 +91,7 @@ export class MyTasksComponent implements OnInit {
   load(): void {
     this.http.get<ListResponse>(`${this.api}/tasks/mine`).subscribe({
       next: (res) => this.tasks.set(res.data),
-      error: (err) => this.fail(err),
+      error: (err) => this.showError(err),
     });
   }
 
@@ -105,8 +105,14 @@ export class MyTasksComponent implements OnInit {
     });
   }
 
-  private fail(err: any): void {
+  // Only shows the message. Used when loading fails, so it can never loop.
+  private showError(err: any): void {
     this.message.set(err?.error?.message ?? 'Something went wrong');
+  }
+
+  // Used when changing a status fails: show the message, then refresh once.
+  private fail(err: any): void {
+    this.showError(err);
     this.load();
   }
 }

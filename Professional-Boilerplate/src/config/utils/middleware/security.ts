@@ -12,12 +12,14 @@ export const corsMiddleware = cors({
     origin: config.frontendUrl,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Request-ID'],
 });
 
 export const apiLimiter = rateLimit({
     windowMs: 60 * 1000,
     max: 1000,
+    // The limiter only applies in production, so development is never blocked
+    skip: () => !config.isProd,
     standardHeaders: true,
     legacyHeaders: false,
     message: {

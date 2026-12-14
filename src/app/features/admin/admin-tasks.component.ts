@@ -178,14 +178,14 @@ export class AdminTasksComponent implements OnInit {
   loadPeople(): void {
     this.http.get<ListResponse<Person>>(`${this.api}/admin/users`).subscribe({
       next: (res) => this.people.set(res.data.filter((p) => p.isActive)),
-      error: (err) => this.fail(err),
+      error: (err) => this.showError(err),
     });
   }
 
   loadTasks(): void {
     this.http.get<ListResponse<Task>>(`${this.api}/admin/tasks`).subscribe({
       next: (res) => this.tasks.set(res.data),
-      error: (err) => this.fail(err),
+      error: (err) => this.showError(err),
     });
   }
 
@@ -242,9 +242,15 @@ export class AdminTasksComponent implements OnInit {
     });
   }
 
-  private fail(err: any): void {
+  // Only shows the message. Used when loading fails, so it can never loop.
+  private showError(err: any): void {
     this.message.set(err?.error?.message ?? 'Something went wrong');
-    // Reload so the table matches the database
+  }
+
+  // Used when an action (create, assign, delete...) fails: show the message,
+  // then refresh once so the table matches the database.
+  private fail(err: any): void {
+    this.showError(err);
     this.loadTasks();
   }
 }

@@ -14,7 +14,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
                 authService.logout();
                 if (!router.url.startsWith('/auth/login')) {
                     router.navigate(['/auth/login'], {
-                        queryParams: { returnUrl: req.url }
+                        queryParams: { returnUrl: router.url }
                     });
                 }
             }
